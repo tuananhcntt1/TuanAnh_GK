@@ -1,0 +1,33 @@
+﻿<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Appointments</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<main class="container">
+    <h1>My Appointments</h1>
+    <table>
+        <thead>
+        <tr>
+            <th>Tên bác sĩ</th>
+            <th>Ngày khám</th>
+            <th>Khoa</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:if="${#lists.isEmpty(appointments)}">
+            <td colspan="3">Chưa có lịch hẹn.</td>
+        </tr>
+        <tr th:each="a : ${appointments}">
+            <td th:text="${a.doctor.name}"></td>
+            <td th:text="${a.appointmentDate}"></td>
+            <td th:text="${a.doctor.department.name}"></td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>

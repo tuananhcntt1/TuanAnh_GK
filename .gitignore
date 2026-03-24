@@ -1,0 +1,21 @@
+﻿# Maven
+/target/
+.mvn/
+
+# Local tools and caches
+.m2/
+.tools/
+
+# Temp files from task processing
+_docx_extract/
+de_bai.docx
+de_bai.zip
+run.out.log
+run.err.log
+
+# IDE/OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db

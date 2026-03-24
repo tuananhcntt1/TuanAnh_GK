@@ -1,0 +1,31 @@
+﻿<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="auth-card">
+    <h1>Đăng nhập</h1>
+    <p th:if="${param.registered}" class="success">Đăng ký thành công. Hãy đăng nhập.</p>
+    <p th:if="${param.error}" class="error">Sai tài khoản hoặc mật khẩu.</p>
+    <p th:if="${param.logout}" class="success">Bạn đã đăng xuất.</p>
+
+    <form th:action="@{/login}" method="post" class="form auth-form">
+        <label for="username">Username</label>
+        <input id="username" type="text" name="username" required>
+
+        <label for="password">Password</label>
+        <input id="password" type="password" name="password" required>
+
+        <button type="submit">Login</button>
+    </form>
+
+    <a class="btn-secondary" th:href="@{/oauth2/authorization/google}">Login with Google</a>
+    <a th:href="@{/register}">Chưa có tài khoản? Đăng ký</a>
+</div>
+</body>
+</html>
+
